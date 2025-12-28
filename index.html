@@ -1,0 +1,972 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>IPNOTEC PING | RECTANGULAR COMMUNICATOR</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;500;600;700;800;900&family=Exo+2:wght@300;400;500;600;700&family=Share+Tech+Mono&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            /* NEON Color Palette */
+            --neon-violet: #9d00ff;
+            --neon-indigo: #5d00ff;
+            --neon-blue: #00a2ff;
+            --neon-cyan: #00ffea;
+            --neon-green: #00ff9d;
+            --neon-yellow: #fff000;
+            --neon-orange: #ff5d00;
+            --neon-red: #ff0000;
+            --neon-pink: #ff00cc;
+            --neon-white: #ffffff;
+            
+            /* UI Colors */
+            --bg-color: #000000;
+            --device-glass: rgba(10, 10, 20, 0.95);
+            --glass-border: rgba(100, 100, 255, 0.3);
+            --text-primary: #ffffff;
+            --text-secondary: #cccccc;
+            --text-neon: #00ffea;
+            
+            /* Effects */
+            --neon-glow: 0 0 20px;
+            --glass-blur: blur(20px);
+            --transition-smooth: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+            
+            /* Key States */
+            --key-glass: rgba(40, 40, 60, 0.8);
+            --key-pressed: rgba(100, 100, 255, 0.5);
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            user-select: none;
+            font-family: 'Exo 2', sans-serif;
+        }
+
+        body {
+            background: var(--bg-color);
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 20px;
+            overflow: hidden;
+            position: relative;
+        }
+
+        /* Main Device Frame - SQUARE/RECTANGULAR */
+        .ping-device {
+            width: 440px;
+            height: 850px;
+            background: var(--device-glass);
+            backdrop-filter: var(--glass-blur);
+            -webkit-backdrop-filter: var(--glass-blur);
+            border-radius: 0; /* SQUARE CORNERS */
+            position: relative;
+            box-shadow: 
+                0 0 0 2px rgba(255, 255, 255, 0.1),
+                0 30px 60px rgba(0, 0, 0, 0.9),
+                inset 0 0 20px rgba(0, 255, 234, 0.1);
+            border: 2px solid var(--glass-border);
+            display: flex;
+            flex-direction: column;
+            overflow: hidden;
+            transition: var(--transition-smooth);
+            z-index: 1;
+        }
+
+        /* Left Vertical Color Bar - RECTANGULAR */
+        .vertical-color-bar {
+            position: absolute;
+            left: 0;
+            top: 60px;
+            bottom: 120px;
+            width: 10px;
+            display: flex;
+            flex-direction: column;
+            gap: 2px;
+            padding: 0;
+            z-index: 5;
+            border-radius: 0;
+            overflow: hidden;
+            background: rgba(0, 0, 0, 0.5);
+        }
+
+        .color-segment {
+            flex: 1;
+            width: 100%;
+            opacity: 0.2;
+            transition: all 0.5s ease;
+            border-radius: 0; /* SQUARE */
+            position: relative;
+            border: none;
+        }
+
+        .color-segment.active {
+            opacity: 1;
+            box-shadow: 0 0 15px currentColor;
+        }
+
+        /* Top Status Bar - RECTANGULAR */
+        .status-bar {
+            height: 50px;
+            background: rgba(0, 0, 0, 0.9);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 0 20px;
+            border-bottom: 2px solid rgba(255, 255, 255, 0.1);
+            position: relative;
+            z-index: 10;
+        }
+
+        /* Three Dots Indicator - SQUARE */
+        .three-dots-indicator {
+            display: flex;
+            gap: 10px;
+            align-items: center;
+        }
+
+        .status-dot {
+            width: 12px;
+            height: 12px;
+            border-radius: 0; /* SQUARE */
+            position: relative;
+        }
+
+        .status-dot:nth-child(1) {
+            background: var(--neon-cyan);
+            animation: dotPulseCyan 2s infinite;
+        }
+
+        .status-dot:nth-child(2) {
+            background: var(--neon-violet);
+            animation: dotPulseViolet 2s infinite 0.5s;
+        }
+
+        .status-dot:nth-child(3) {
+            background: var(--neon-green);
+            animation: dotPulseGreen 2s infinite 1s;
+        }
+
+        @keyframes dotPulseCyan {
+            0%, 100% { 
+                opacity: 0.4;
+                box-shadow: 0 0 5px var(--neon-cyan);
+            }
+            50% { 
+                opacity: 1;
+                box-shadow: 0 0 20px var(--neon-cyan);
+            }
+        }
+
+        @keyframes dotPulseViolet {
+            0%, 100% { 
+                opacity: 0.4;
+                box-shadow: 0 0 5px var(--neon-violet);
+            }
+            50% { 
+                opacity: 1;
+                box-shadow: 0 0 20px var(--neon-violet);
+            }
+        }
+
+        @keyframes dotPulseGreen {
+            0%, 100% { 
+                opacity: 0.4;
+                box-shadow: 0 0 5px var(--neon-green);
+            }
+            50% { 
+                opacity: 1;
+                box-shadow: 0 0 20px var(--neon-green);
+            }
+        }
+
+        .branding {
+            font-family: 'Orbitron', sans-serif;
+            font-size: 16px;
+            font-weight: 900;
+            letter-spacing: 3px;
+            background: linear-gradient(90deg, var(--neon-cyan), var(--neon-violet));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            text-shadow: 0 0 10px rgba(0, 255, 234, 0.5);
+        }
+
+        /* Top Color Strip - RECTANGULAR */
+        .top-color-strip {
+            position: absolute;
+            top: 0;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 80px;
+            height: 5px;
+            background: var(--neon-cyan);
+            border-radius: 0;
+            box-shadow: 0 0 15px var(--neon-cyan);
+            transition: all 0.8s ease;
+            z-index: 11;
+        }
+
+        /* Screen Area - RECTANGULAR */
+        .screen-area {
+            flex: 1;
+            background: rgba(0, 0, 0, 0.6);
+            margin: 10px;
+            border-radius: 0; /* SQUARE */
+            border: 2px solid rgba(255, 255, 255, 0.1);
+            display: flex;
+            flex-direction: column;
+            overflow: hidden;
+            position: relative;
+            backdrop-filter: blur(10px);
+            -webkit-backdrop-filter: blur(10px);
+        }
+
+        /* Ping Display */
+        .ping-display {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.95);
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            z-index: 100;
+            transition: opacity 0.8s ease;
+        }
+
+        .ping-logo {
+            font-family: 'Orbitron', sans-serif;
+            font-size: 42px;
+            font-weight: 900;
+            background: linear-gradient(90deg, var(--neon-cyan), var(--neon-violet), var(--neon-blue));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            margin-bottom: 20px;
+            text-align: center;
+            letter-spacing: 8px;
+            text-transform: uppercase;
+            animation: pingGlow 3s infinite;
+        }
+
+        @keyframes pingGlow {
+            0%, 100% { text-shadow: 0 0 20px rgba(0, 255, 234, 0.5); }
+            50% { text-shadow: 0 0 40px rgba(157, 0, 255, 0.7); }
+        }
+
+        .ping-status {
+            font-family: 'Share Tech Mono', monospace;
+            font-size: 14px;
+            color: var(--text-neon);
+            margin-bottom: 30px;
+            text-transform: uppercase;
+            letter-spacing: 3px;
+        }
+
+        /* LED Indicators Grid - SQUARE */
+        .led-grid {
+            display: grid;
+            grid-template-columns: repeat(8, 1fr);
+            gap: 8px;
+            width: 320px;
+            margin: 20px 0;
+        }
+
+        .led-indicator {
+            width: 35px;
+            height: 35px;
+            background: rgba(20, 20, 40, 0.8);
+            border-radius: 0; /* SQUARE */
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            cursor: pointer;
+            transition: var(--transition-smooth);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 10px;
+            color: white;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .led-indicator.active {
+            animation: ledBlink 1s infinite alternate;
+        }
+
+        @keyframes ledBlink {
+            0% { opacity: 0.3; }
+            100% { opacity: 1; }
+        }
+
+        /* Notification Panel - RECTANGULAR */
+        .notification-panel {
+            padding: 15px;
+            background: rgba(10, 10, 20, 0.8);
+            border: 2px solid rgba(255, 255, 255, 0.1);
+            margin: 10px;
+            border-radius: 0; /* SQUARE */
+        }
+
+        .notification-title {
+            font-family: 'Orbitron', sans-serif;
+            font-size: 14px;
+            color: var(--neon-cyan);
+            margin-bottom: 10px;
+            letter-spacing: 2px;
+        }
+
+        .notification-item {
+            padding: 8px;
+            margin-bottom: 5px;
+            background: rgba(0, 0, 0, 0.5);
+            border-left: 4px solid var(--neon-cyan);
+            font-size: 11px;
+            color: var(--text-secondary);
+            border-radius: 0;
+        }
+
+        /* Control Panel */
+        .control-panel {
+            display: flex;
+            justify-content: space-between;
+            padding: 15px;
+            background: rgba(0, 0, 0, 0.7);
+            border-top: 2px solid rgba(255, 255, 255, 0.1);
+        }
+
+        .control-button {
+            padding: 10px 20px;
+            background: rgba(40, 40, 60, 0.8);
+            border: 2px solid var(--neon-cyan);
+            color: var(--neon-cyan);
+            font-family: 'Orbitron', sans-serif;
+            font-size: 12px;
+            cursor: pointer;
+            transition: var(--transition-smooth);
+            border-radius: 0; /* SQUARE */
+            letter-spacing: 1px;
+        }
+
+        .control-button:hover {
+            background: var(--neon-cyan);
+            color: black;
+            box-shadow: 0 0 20px var(--neon-cyan);
+        }
+
+        /* RECTANGULAR Keypad */
+        .keypad-container {
+            height: 240px;
+            background: rgba(0, 0, 0, 0.5);
+            margin: 10px;
+            border-radius: 0; /* SQUARE */
+            border: 2px solid rgba(255, 255, 255, 0.1);
+            display: grid;
+            grid-template-rows: repeat(4, 1fr);
+            grid-template-columns: repeat(10, 1fr);
+            gap: 4px;
+            padding: 10px;
+            position: relative;
+            z-index: 1;
+            backdrop-filter: blur(10px);
+            -webkit-backdrop-filter: blur(10px);
+        }
+
+        /* Key Styles - RECTANGULAR */
+        .key {
+            background: var(--key-glass);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            border-radius: 0; /* SQUARE */
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: var(--text-primary);
+            font-family: 'Orbitron', sans-serif;
+            font-size: 14px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: var(--transition-smooth);
+            position: relative;
+            overflow: hidden;
+            backdrop-filter: blur(5px);
+            -webkit-backdrop-filter: blur(5px);
+        }
+
+        .key:active {
+            background: var(--key-pressed);
+            transform: scale(0.95);
+        }
+
+        .key.space {
+            grid-column: span 3;
+        }
+
+        .key.enter {
+            background: rgba(0, 162, 255, 0.2);
+            color: var(--neon-cyan);
+            font-weight: 700;
+            border-color: rgba(0, 255, 234, 0.3);
+        }
+
+        .key.backspace {
+            background: rgba(255, 0, 0, 0.2);
+            color: var(--neon-red);
+            border-color: rgba(255, 0, 0, 0.3);
+        }
+
+        /* Keypad Lighting Effect */
+        .key.lit {
+            box-shadow: 0 0 15px currentColor;
+            border-color: currentColor;
+        }
+
+        /* Mode Toggle */
+        .mode-toggle {
+            position: absolute;
+            right: 10px;
+            top: 60px;
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+            z-index: 20;
+        }
+
+        .toggle-button {
+            padding: 8px 15px;
+            background: rgba(20, 20, 40, 0.8);
+            border: 2px solid var(--neon-violet);
+            color: var(--neon-violet);
+            font-family: 'Share Tech Mono', monospace;
+            font-size: 10px;
+            cursor: pointer;
+            transition: var(--transition-smooth);
+            border-radius: 0; /* SQUARE */
+            text-align: center;
+        }
+
+        .toggle-button.active {
+            background: var(--neon-violet);
+            color: black;
+            box-shadow: 0 0 15px var(--neon-violet);
+        }
+
+        /* Frame Glow Effect */
+        .frame-glow {
+            position: absolute;
+            top: -2px;
+            left: -2px;
+            right: -2px;
+            bottom: -2px;
+            border-radius: 0; /* SQUARE */
+            background: transparent;
+            z-index: -1;
+            opacity: 0;
+            transition: opacity 0.5s ease;
+            pointer-events: none;
+        }
+
+        /* Responsive */
+        @media (max-width: 480px) {
+            .ping-device {
+                width: 95vw;
+                height: 90vh;
+            }
+            
+            .keypad-container {
+                height: 200px;
+                gap: 3px;
+                padding: 8px;
+            }
+            
+            .key {
+                font-size: 12px;
+            }
+            
+            .led-grid {
+                width: 90%;
+                gap: 6px;
+            }
+            
+            .led-indicator {
+                width: 30px;
+                height: 30px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Main Device -->
+    <div class="ping-device" id="deviceFrame">
+        <!-- Left Vertical Color Bar -->
+        <div class="vertical-color-bar" id="verticalColorBar">
+            <!-- Color segments will be added dynamically -->
+        </div>
+
+        <!-- Top Color Strip -->
+        <div class="top-color-strip" id="topColorStrip"></div>
+
+        <!-- Frame Glow -->
+        <div class="frame-glow" id="frameGlow"></div>
+
+        <!-- Mode Toggle Buttons -->
+        <div class="mode-toggle">
+            <div class="toggle-button" id="toggleKeypadLighting" onclick="toggleKeypadLighting()">
+                KEY LIGHTS
+            </div>
+            <div class="toggle-button" id="toggleAnimation" onclick="toggleAnimation()">
+                ANIMATIONS ON
+            </div>
+            <div class="toggle-button" id="toggleSound" onclick="toggleSound()">
+                SOUND OFF
+            </div>
+        </div>
+
+        <!-- Status Bar -->
+        <div class="status-bar">
+            <div class="three-dots-indicator">
+                <div class="status-dot"></div>
+                <div class="status-dot"></div>
+                <div class="status-dot"></div>
+            </div>
+            <div class="branding" id="deviceBranding">IPNOTEC PING</div>
+            <div class="status-icon" id="statusIcon">
+                <i class="fas fa-square" style="color: var(--neon-green); font-size: 10px;"></i>
+            </div>
+        </div>
+
+        <!-- Screen Area -->
+        <div class="screen-area">
+            <!-- Ping Display -->
+            <div class="ping-display" id="pingDisplay">
+                <div class="ping-logo">PING</div>
+                <div class="ping-status">COMMUNICATOR ONLINE</div>
+                
+                <!-- LED Indicators Grid -->
+                <div class="led-grid" id="ledGrid">
+                    <!-- LEDs will be added dynamically -->
+                </div>
+                
+                <!-- Notification Panel -->
+                <div class="notification-panel">
+                    <div class="notification-title">NETWORK ACTIVITY</div>
+                    <div class="notification-item" id="notification1">
+                        • CONNECTION ESTABLISHED: NODE 0x3F2A
+                    </div>
+                    <div class="notification-item" id="notification2">
+                        • DATA STREAM: 854 MB/s
+                    </div>
+                    <div class="notification-item" id="notification3">
+                        • SECURITY: LEVEL 5 ENCRYPTION
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Control Panel -->
+        <div class="control-panel">
+            <button class="control-button" onclick="sendPing()">
+                <i class="fas fa-satellite"></i> SEND PING
+            </button>
+            <button class="control-button" onclick="clearNotifications()">
+                <i class="fas fa-trash"></i> CLEAR LOG
+            </button>
+            <button class="control-button" onclick="randomizeLeds()">
+                <i class="fas fa-random"></i> RANDOMIZE
+            </button>
+        </div>
+
+        <!-- RECTANGULAR Keypad -->
+        <div class="keypad-container" id="keypad">
+            <!-- First Row -->
+            <div class="key key-q">Q</div>
+            <div class="key key-w">W</div>
+            <div class="key key-e">E</div>
+            <div class="key key-r">R</div>
+            <div class="key key-t">T</div>
+            <div class="key key-y">Y</div>
+            <div class="key key-u">U</div>
+            <div class="key key-i">I</div>
+            <div class="key key-o">O</div>
+            <div class="key key-p">P</div>
+
+            <!-- Second Row -->
+            <div class="key key-a">A</div>
+            <div class="key key-s">S</div>
+            <div class="key key-d">D</div>
+            <div class="key key-f">F</div>
+            <div class="key key-g">G</div>
+            <div class="key key-h">H</div>
+            <div class="key key-j">J</div>
+            <div class="key key-k">K</div>
+            <div class="key key-l">L</div>
+
+            <!-- Third Row -->
+            <div class="key key-shift special">SHIFT</div>
+            <div class="key key-z">Z</div>
+            <div class="key key-x">X</div>
+            <div class="key key-c">C</div>
+            <div class="key key-v">V</div>
+            <div class="key key-b">B</div>
+            <div class="key key-n">N</div>
+            <div class="key key-m">M</div>
+            <div class="key key-backspace special"><i class="fas fa-backspace"></i></div>
+
+            <!-- Fourth Row -->
+            <div class="key key-symbols special">?123</div>
+            <div class="key key-mic special"><i class="fas fa-microphone"></i></div>
+            <div class="key key-space space">SPACE</div>
+            <div class="key key-comma special">,</div>
+            <div class="key key-period special">.</div>
+            <div class="key key-enter enter">ENTER</div>
+        </div>
+    </div>
+
+    <script>
+        // App State
+        let keypadLighting = false;
+        let animationsEnabled = true;
+        let soundEnabled = false;
+        let activeFrameGlow = null;
+        let verticalBarAnimation = null;
+        let currentColorIndex = 0;
+        
+        // Color Configuration
+        const colorConfig = [
+            { id: 'violet', hex: '#9d00ff', name: 'VIOLET' },
+            { id: 'indigo', hex: '#5d00ff', name: 'INDIGO' },
+            { id: 'blue', hex: '#00a2ff', name: 'BLUE' },
+            { id: 'cyan', hex: '#00ffea', name: 'CYAN' },
+            { id: 'green', hex: '#00ff9d', name: 'GREEN' },
+            { id: 'yellow', hex: '#fff000', name: 'YELLOW' },
+            { id: 'orange', hex: '#ff5d00', name: 'ORANGE' },
+            { id: 'red', hex: '#ff0000', name: 'RED' },
+            { id: 'pink', hex: '#ff00cc', name: 'PINK' },
+            { id: 'white', hex: '#ffffff', name: 'WHITE' }
+        ];
+        
+        // Initialize App
+        document.addEventListener('DOMContentLoaded', function() {
+            // Initialize vertical color bar
+            initializeVerticalColorBar();
+            
+            // Initialize LED grid
+            initializeLEDGrid();
+            
+            // Start vertical bar animation
+            startVerticalBarAnimation();
+            
+            // Start random LED blinking
+            startRandomLEDBlinking();
+            
+            // Setup keypad listeners
+            document.querySelectorAll('.key').forEach(key => {
+                key.addEventListener('click', handleKeypadClick);
+                key.addEventListener('mousedown', function() {
+                    this.style.transform = 'scale(0.95)';
+                    triggerVisualEffect(colorConfig[currentColorIndex].hex);
+                });
+                key.addEventListener('mouseup', function() {
+                    this.style.transform = 'scale(1)';
+                });
+                key.addEventListener('mouseleave', function() {
+                    this.style.transform = 'scale(1)';
+                });
+            });
+            
+            // Update notifications
+            updateNotifications();
+            
+            // Start notification updates
+            setInterval(updateNotifications, 3000);
+        });
+        
+        // Initialize Vertical Color Bar
+        function initializeVerticalColorBar() {
+            const verticalBar = document.getElementById('verticalColorBar');
+            
+            colorConfig.forEach(color => {
+                const segment = document.createElement('div');
+                segment.className = 'color-segment';
+                segment.id = `segment-${color.id}`;
+                segment.style.backgroundColor = color.hex;
+                verticalBar.appendChild(segment);
+            });
+        }
+        
+        // Initialize LED Grid
+        function initializeLEDGrid() {
+            const ledGrid = document.getElementById('ledGrid');
+            
+            for (let i = 0; i < 64; i++) {
+                const led = document.createElement('div');
+                led.className = 'led-indicator';
+                led.dataset.index = i;
+                led.innerHTML = `LED${i.toString().padStart(2, '0')}`;
+                led.addEventListener('click', function() {
+                    toggleLED(this);
+                });
+                ledGrid.appendChild(led);
+            }
+        }
+        
+        // Start Vertical Bar Animation
+        function startVerticalBarAnimation() {
+            clearInterval(verticalBarAnimation);
+            
+            if (!animationsEnabled) return;
+            
+            verticalBarAnimation = setInterval(() => {
+                // Deactivate all segments
+                document.querySelectorAll('.color-segment').forEach(segment => {
+                    segment.classList.remove('active');
+                });
+                
+                // Activate current segment
+                const segment = document.getElementById(`segment-${colorConfig[currentColorIndex].id}`);
+                if (segment) {
+                    segment.classList.add('active');
+                }
+                
+                // Update top color strip
+                updateTopColorStrip(colorConfig[currentColorIndex].hex);
+                
+                // Update keypad lighting if enabled
+                if (keypadLighting) {
+                    updateKeypadLighting(colorConfig[currentColorIndex].hex);
+                }
+                
+                // Move to next color
+                currentColorIndex = (currentColorIndex + 1) % colorConfig.length;
+            }, 500);
+        }
+        
+        // Update Top Color Strip
+        function updateTopColorStrip(colorHex) {
+            const topStrip = document.getElementById('topColorStrip');
+            topStrip.style.backgroundColor = colorHex;
+            topStrip.style.boxShadow = `0 0 20px ${colorHex}`;
+        }
+        
+        // Toggle Keypad Lighting
+        function toggleKeypadLighting() {
+            keypadLighting = !keypadLighting;
+            const button = document.getElementById('toggleKeypadLighting');
+            
+            if (keypadLighting) {
+                button.classList.add('active');
+                button.textContent = 'KEY LIGHTS ON';
+                updateKeypadLighting(colorConfig[currentColorIndex].hex);
+            } else {
+                button.classList.remove('active');
+                button.textContent = 'KEY LIGHTS OFF';
+                document.querySelectorAll('.key').forEach(key => {
+                    key.classList.remove('lit');
+                    key.style.color = '';
+                    key.style.borderColor = '';
+                });
+            }
+        }
+        
+        // Update Keypad Lighting
+        function updateKeypadLighting(colorHex) {
+            if (!keypadLighting) return;
+            
+            document.querySelectorAll('.key').forEach(key => {
+                key.classList.add('lit');
+                key.style.color = colorHex;
+                key.style.borderColor = colorHex;
+                key.style.boxShadow = `0 0 10px ${colorHex}`;
+            });
+        }
+        
+        // Toggle Animation
+        function toggleAnimation() {
+            animationsEnabled = !animationsEnabled;
+            const button = document.getElementById('toggleAnimation');
+            
+            if (animationsEnabled) {
+                button.classList.add('active');
+                button.textContent = 'ANIMATIONS ON';
+                startVerticalBarAnimation();
+                startRandomLEDBlinking();
+            } else {
+                button.classList.remove('active');
+                button.textContent = 'ANIMATIONS OFF';
+                clearInterval(verticalBarAnimation);
+                document.querySelectorAll('.led-indicator').forEach(led => {
+                    led.classList.remove('active');
+                });
+            }
+        }
+        
+        // Toggle Sound
+        function toggleSound() {
+            soundEnabled = !soundEnabled;
+            const button = document.getElementById('toggleSound');
+            
+            if (soundEnabled) {
+                button.classList.add('active');
+                button.textContent = 'SOUND ON';
+            } else {
+                button.classList.remove('active');
+                button.textContent = 'SOUND OFF';
+            }
+        }
+        
+        // Start Random LED Blinking
+        function startRandomLEDBlinking() {
+            if (!animationsEnabled) return;
+            
+            setInterval(() => {
+                if (Math.random() > 0.7) {
+                    const leds = document.querySelectorAll('.led-indicator');
+                    const randomLed = leds[Math.floor(Math.random() * leds.length)];
+                    
+                    // Random color
+                    const randomColor = colorConfig[Math.floor(Math.random() * colorConfig.length)];
+                    
+                    // Flash the LED
+                    randomLed.classList.add('active');
+                    randomLed.style.backgroundColor = randomColor.hex;
+                    randomLed.style.boxShadow = `0 0 10px ${randomColor.hex}`;
+                    
+                    setTimeout(() => {
+                        randomLed.classList.remove('active');
+                        randomLed.style.backgroundColor = '';
+                        randomLed.style.boxShadow = '';
+                    }, 300);
+                }
+            }, 100);
+        }
+        
+        // Toggle LED
+        function toggleLED(ledElement) {
+            const isActive = ledElement.classList.contains('active');
+            
+            if (isActive) {
+                ledElement.classList.remove('active');
+                ledElement.style.backgroundColor = '';
+                ledElement.style.boxShadow = '';
+            } else {
+                const randomColor = colorConfig[Math.floor(Math.random() * colorConfig.length)];
+                ledElement.classList.add('active');
+                ledElement.style.backgroundColor = randomColor.hex;
+                ledElement.style.boxShadow = `0 0 15px ${randomColor.hex}`;
+            }
+        }
+        
+        // Randomize LEDs
+        function randomizeLeds() {
+            document.querySelectorAll('.led-indicator').forEach(led => {
+                if (Math.random() > 0.5) {
+                    const randomColor = colorConfig[Math.floor(Math.random() * colorConfig.length)];
+                    led.classList.add('active');
+                    led.style.backgroundColor = randomColor.hex;
+                    led.style.boxShadow = `0 0 10px ${randomColor.hex}`;
+                } else {
+                    led.classList.remove('active');
+                    led.style.backgroundColor = '';
+                    led.style.boxShadow = '';
+                }
+            });
+        }
+        
+        // Handle Keypad Click
+        function handleKeypadClick(e) {
+            const key = e.currentTarget;
+            triggerVisualEffect(colorConfig[currentColorIndex].hex);
+            
+            // Add notification
+            addNotification(`KEYPRESS: ${key.textContent.trim()}`);
+        }
+        
+        // Send Ping
+        function sendPing() {
+            // Trigger visual effect
+            triggerVisualEffect(colorConfig[currentColorIndex].hex);
+            
+            // Add notification
+            const pingTargets = ['NODE_0xA3F2', 'NODE_0xB8C1', 'NODE_0x5E9D', 'NODE_0x7F4A'];
+            const randomTarget = pingTargets[Math.floor(Math.random() * pingTargets.length)];
+            addNotification(`PING SENT TO: ${randomTarget}`);
+            
+            // Simulate response
+            setTimeout(() => {
+                const responseTime = (Math.random() * 50 + 10).toFixed(2);
+                addNotification(`PING RESPONSE: ${responseTime}ms FROM ${randomTarget}`);
+            }, 1000);
+        }
+        
+        // Trigger Visual Effect
+        function triggerVisualEffect(colorHex) {
+            // Frame glow
+            const frameGlow = document.getElementById('frameGlow');
+            
+            if (activeFrameGlow) {
+                clearTimeout(activeFrameGlow);
+                frameGlow.style.opacity = '0';
+            }
+            
+            frameGlow.style.background = `radial-gradient(circle at center, ${colorHex}20, transparent 70%)`;
+            frameGlow.style.boxShadow = `0 0 40px ${colorHex}80, inset 0 0 40px ${colorHex}40`;
+            frameGlow.style.opacity = '1';
+            
+            activeFrameGlow = setTimeout(() => {
+                frameGlow.style.opacity = '0';
+                activeFrameGlow = null;
+            }, 1000);
+        }
+        
+        // Add Notification
+        function addNotification(text) {
+            const notifications = document.querySelectorAll('.notification-item');
+            
+            // Shift notifications up
+            for (let i = 2; i >= 1; i--) {
+                notifications[i].textContent = notifications[i-1].textContent;
+            }
+            
+            // Add new notification
+            notifications[0].textContent = `• ${new Date().toLocaleTimeString([], {hour: '2-digit', minute:'2-digit'})} ${text}`;
+            
+            // Flash the notification
+            notifications[0].style.borderLeftColor = colorConfig[currentColorIndex].hex;
+            setTimeout(() => {
+                notifications[0].style.borderLeftColor = '';
+            }, 1000);
+        }
+        
+        // Clear Notifications
+        function clearNotifications() {
+            document.querySelectorAll('.notification-item').forEach(item => {
+                item.textContent = '• SYSTEM IDLE';
+            });
+        }
+        
+        // Update Notifications
+        function updateNotifications() {
+            const stats = [
+                `DATA FLOW: ${(Math.random() * 1000 + 100).toFixed(0)} MB/s`,
+                `CONNECTIONS: ${Math.floor(Math.random() * 50 + 10)}`,
+                `LATENCY: ${(Math.random() * 30 + 5).toFixed(1)}ms`,
+                `SECURITY: LEVEL ${Math.floor(Math.random() * 5 + 1)}`,
+                `BANDWIDTH: ${(Math.random() * 80 + 20).toFixed(0)}%`,
+                `NODES ACTIVE: ${Math.floor(Math.random() * 20 + 5)}`
+            ];
+            
+            // Update random notification
+            const notifications = document.querySelectorAll('.notification-item');
+            const randomIndex = Math.floor(Math.random() * notifications.length);
+            const randomStat = stats[Math.floor(Math.random() * stats.length)];
+            
+            notifications[randomIndex].textContent = `• ${randomStat}`;
+        }
+    </script>
+</body>
+</html>
